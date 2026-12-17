@@ -1,0 +1,44 @@
+<div
+    class="menu"
+    [class.sidebar-fechada]="recolhida()"
+    [class.sidebar-aberta]="aberta()"
+>
+    <p-button
+        icon="pi pi-bars"
+        [rounded]="true"
+        ariaLabel="Abrir menu"
+        (onClick)="abrir()"
+    />
+</div>
+
+<div class="backdrop" [class.show]="aberta()" aria-hidden="true" (click)="fechar()"></div>
+
+<aside class="sidebar" [class.aberta]="aberta()" [class.recolhida]="recolhida()">
+    <div class="sidebar-header">
+        <div class="brand">
+            <i class="pi pi-heart-fill" aria-hidden="true"></i>
+            <span>Escaleira Gomes</span>
+        </div>
+        <p-button
+            styleClass="sidebar-close"
+            icon="pi pi-times"
+            [text]="true"
+            [rounded]="true"
+            ariaLabel="Fechar menu"
+            (onClick)="fechar()"
+        />
+    </div>
+
+    <nav aria-label="Menu principal">
+        @for (item of menu; track item.route) {
+            <a
+                [routerLink]="item.route"
+                routerLinkActive="ativo"
+                (click)="aberta.set(false)"
+            >
+                <i [class]="item.icon" aria-hidden="true"></i>
+                <span>{{ item.label }}</span>
+            </a>
+        }
+    </nav>
+</aside>

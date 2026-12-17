@@ -1,0 +1,57 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.service-card {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: calc(var(--app-radius) * 1.25);
+  background: var(--surface-card);
+  box-shadow: var(--app-shadow);
+  transition:
+    border-color var(--app-transition),
+    box-shadow var(--app-transition),
+    transform var(--app-transition);
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--primary-color) 35%, var(--surface-border));
+    box-shadow: var(--app-shadow);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    color: var(--text-color);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  p {
+    flex: 1;
+    margin: 0 0 1rem;
+    color: var(--text-color-secondary);
+  }
+
+  .service-card-icon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1rem;
+    place-items: center;
+    border-radius: 0.85rem;
+    background: color-mix(in srgb, var(--primary-color) 12%, var(--surface-card));
+    color: var(--primary-color);
+    font-size: 1.25rem;
+  }
+
+  .service-card-link {
+    margin-top: auto;
+    padding-left: 0;
+    text-decoration: none;
+  }
+}

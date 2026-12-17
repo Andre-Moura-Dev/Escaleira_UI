@@ -1,0 +1,20 @@
+<div class="container-negado">
+    <img src="assets/img-acesso-negado.jpeg" alt="" class="imagem-negado">
+
+    <h1>
+        Acesso Negado
+    </h1>
+
+    <p>Você não tem permissão para acessar esta página.</p>
+    <p class="dica">Se acredita que isso é um erro, contate o administrador.</p>
+    
+    <button type="button" class="btn-inicio" (click)="IrParaHome()">
+        Voltar para o Início
+    </button>
+
+    <p class="contagem" aria-live="polite">
+        Redirecionando automaticamente em
+        <strong>{{ segundosRestantes }}</strong> {{ segundosRestantes === 1 ? 'segundo': 'segundos' }}...
+    </p>
+
+</div>

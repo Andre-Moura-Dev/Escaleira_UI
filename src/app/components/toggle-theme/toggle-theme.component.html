@@ -1,0 +1,9 @@
+<button
+    type="button"
+    class="theme-toggle-button"
+    [attr.aria-label]="tema() === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'"
+    [attr.title]="tema() === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro'"
+    (click)="alternarTema()"
+>
+    <i [class]="tema() === 'light' ? 'pi pi-moon' : 'pi pi-sun'" aria-hidden="true"></i>
+</button>

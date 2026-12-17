@@ -1,0 +1,21 @@
+<div class="container py-4">
+    <header class="mb-4">
+        <h1 class="h2 fw-bold mb-2">Treino com acompanhamento</h1>
+        <p class="text-body-secondary mb-0">
+            Orientação profissional para treinar com mais confiança e consistência.
+        </p>
+    </header>
+
+    <div class="row g-4">
+        @for (card of cards; track card.titulo) {
+            <div class="col-12 col-md-6 col-xl-4">
+                <app-card
+                    [titulo]="card.titulo"
+                    [descricao]="card.descricao"
+                    [icone]="card.icone"
+                    [rota]="card.rota"
+                />
+            </div>
+        }
+    </div>
+</div>

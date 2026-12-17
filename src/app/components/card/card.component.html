@@ -1,0 +1,14 @@
+<article class="service-card">
+    <i class="service-card-icon" [class]="icone" aria-hidden="true"></i>
+    <h3>{{ titulo }}</h3>
+    <p>{{ descricao }}</p>
+    <a
+        pButton
+        [text]="true"
+        label="Saiba mais"
+        icon="pi pi-arrow-right"
+        iconPos="right"
+        class="service-card-link"
+        [routerLink]="rota"
+    ></a>
+</article>

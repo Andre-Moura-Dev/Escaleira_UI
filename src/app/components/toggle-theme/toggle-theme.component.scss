@@ -1,0 +1,33 @@
+:host {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.theme-toggle-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: var(--surface-card);
+  color: var(--text-color);
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    border-color var(--app-transition),
+    color var(--app-transition),
+    transform var(--app-transition);
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary-color);
+    background: var(--surface-hover);
+    color: var(--primary-color);
+  }
+
+  i {
+    font-size: 1.05rem;
+  }
+}

@@ -1,0 +1,99 @@
+<div class="home">
+    <header class="home-header">
+        <a class="home-brand" href="#inicio" aria-label="Escaleira Gomes, início">
+            <span class="brand-mark">
+                <i class="pi pi-heart-fill" aria-hidden="true"></i>
+            </span>
+            <span class="brand-copy">
+                <strong>Escaleira Gomes</strong>
+                <small>Nutrição e treino</small>
+            </span>
+        </a>
+
+        <app-toggle-theme></app-toggle-theme>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Alimentação e treino sob medida para o seu objetivo</h1>
+        <p>
+            Acompanhamento profissional para você emagrecer, ganhar massa ou simplesmente
+            viver melhor, sem fórmulas prontas.
+        </p>
+
+        <div class="acoes">
+            <a
+                pButton
+                class="btn-accent"
+                label="Agendar Consulta"
+                icon="pi pi-calendar"
+                [href]="whatsappLink"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+            </a>
+
+            <a
+                pButton
+                [outlined]="true"
+                class="btn-servicos"
+                label="Conhecer serviços"
+                href="#servicos"
+            ></a>
+        </div>
+    </section>
+
+    <section id="servicos" class="secao">
+        <h2>Serviços</h2>
+        <p class="subtitulo">Tudo o que você precisa em um só lugar.</p>
+
+        <div class="row g-4">
+            @for (s of servicos; track s.rota) {
+                <div class="col-12 col-md-6 col-xl-4">
+                    <app-card
+                        [titulo]="s.titulo"
+                        [descricao]="s.descricao"
+                        [icone]="s.icone"
+                        [rota]="s.rota"
+                    ></app-card>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="secao">
+        <div class="row g-4">
+            @for (d of diferenciais; track d.titulo) {
+                <div class="col-12 col-md-4">
+                    <div class="diferencial">
+                        <i [class]="d.icone"></i>
+                        <div>
+                            <h3>{{ d.titulo }}</h3>
+                            <p>{{ d.descricao }}</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="secao" id="como-funciona">
+        <h2>Como funciona</h2>
+        <p class="subtitulo">Em três passos simples.</p>
+
+        <div class="row g-4">
+            @for (p of passos; track p.titulo; let i = $index) {
+                <div class="col-12 col-md-4">
+                    <div class="passo">
+                        <span class="numero">{{ i + 1 }}</span>
+                        <h3>{{ p.titulo }}</h3>
+                        <p>{{ p.descricao }}</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </section>
+
+    <app-whats-app-button />
+</div>

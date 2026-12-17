@@ -1,0 +1,104 @@
+:root {
+  --app-accent: #f97316;
+  --app-accent-hover: #ea580c;
+  --app-accent-text: #ffffff;
+
+  --app-whatsapp: #25d366;
+  --app-whatsapp-hover: #1ebe5b;
+
+  --app-sidebar-width: 260px;
+  --app-radius: var(--border-radius);
+  --app-transition: 180ms ease;
+  --app-shadow: 0 12px 32px rgb(15 23 42 / 8%);
+}
+
+[data-bs-theme='dark'] {
+  --app-accent: #fb923c;
+  --app-accent-hover: #f97316;
+  --app-accent-text: #1c1917;
+  --app-shadow: 0 12px 32px rgb(0 0 0 / 24%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--surface-ground);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+app-root,
+main {
+  display: block;
+  min-width: 0;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary-color) 55%, transparent);
+  outline-offset: 3px;
+}
+
+.p-card {
+  border: 1px solid var(--surface-border);
+  border-radius: calc(var(--app-radius) * 1.25);
+  box-shadow: var(--app-shadow);
+}
+
+.p-button {
+  transition:
+    background-color var(--app-transition),
+    border-color var(--app-transition),
+    color var(--app-transition),
+    box-shadow var(--app-transition),
+    transform var(--app-transition);
+
+  &:not(:disabled):active {
+    transform: translateY(1px);
+  }
+}
+
+.p-button.btn-accent {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-text);
+
+  &:not(:disabled):hover {
+    background: var(--app-accent-hover);
+    border-color: var(--app-accent-hover);
+    color: var(--app-accent-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

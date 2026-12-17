@@ -1,0 +1,10 @@
+@if (showSidebar()) {
+  <app-side-bar (sidebarVisibilityChange)="sidebarVisible.set($event)" />
+}
+
+<main
+  [class.com-sidebar]="showSidebar() && sidebarVisible()"
+  [class.sidebar-recolhida]="showSidebar() && !sidebarVisible()"
+>
+  <router-outlet></router-outlet>
+</main>

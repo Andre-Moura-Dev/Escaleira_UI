@@ -1,0 +1,78 @@
+:host {
+  display: grid;
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  place-items: center;
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      color-mix(in srgb, var(--primary-color) 12%, transparent),
+      transparent 32rem
+    ),
+    var(--surface-ground);
+}
+
+.container-negado {
+  width: min(100%, 34rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+  border: 1px solid var(--surface-border);
+  border-radius: calc(var(--app-radius) * 1.5);
+  background: var(--surface-card);
+  box-shadow: var(--app-shadow);
+}
+
+.imagem-negado {
+  display: block;
+  width: min(100%, 16rem);
+  max-height: 12rem;
+  margin: 0 auto 1.5rem;
+  object-fit: contain;
+}
+
+h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.container-negado > p {
+  margin-bottom: 0.5rem;
+  color: var(--text-color-secondary);
+}
+
+.container-negado .dica {
+  margin-bottom: 1.5rem;
+  font-size: 0.925rem;
+}
+
+.btn-inicio {
+  min-height: 2.75rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--app-radius);
+  background: var(--primary-color);
+  color: var(--primary-color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    border-color var(--app-transition),
+    transform var(--app-transition);
+
+  &:hover {
+    border-color: var(--primary-600);
+    background: var(--primary-600);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.container-negado .contagem {
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+}
