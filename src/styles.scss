@@ -92,6 +92,213 @@ button {
   }
 }
 
+.toast-container .ngx-toastr {
+  width: min(360px, calc(100vw - 32px));
+  margin-bottom: 12px;
+  padding: 16px 42px 16px 52px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-left: 4px solid;
+  border-radius: 14px;
+  background-color: #172033;
+  box-shadow: 0 16px 40px rgb(15 23 42 / 24%);
+  color: #f8fafc;
+  font-family: var(--font-family);
+  opacity: 1;
+  transition: transform var(--app-transition), box-shadow var(--app-transition);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px rgb(15 23 42 / 30%);
+  }
+}
+
+.toast-container .toast-success {
+  border-left-color: #34d399;
+  background-color: #142a29;
+}
+
+.toast-container .toast-error {
+  border-left-color: #fb7185;
+  background-color: #321f2b;
+}
+
+.toast-container .toast-warning {
+  border-left-color: #fbbf24;
+  background-color: #332a1b;
+}
+
+.toast-container .toast-info {
+  border-left-color: #38bdf8;
+  background-color: #192b3a;
+}
+
+.toast-container .toast-title {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.toast-container .toast-message {
+  color: #dbe4f0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.toast-container .toast-progress {
+  height: 3px;
+  background-color: #fff;
+  opacity: 0.5;
+}
+
+.session-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.session-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--surface-card) 92%, var(--primary-color));
+  box-shadow: var(--app-shadow);
+}
+
+.session-avatar {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary-color) 14%, var(--surface-card));
+  color: var(--primary-color);
+}
+
+.session-identity,
+.session-expiration {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.session-identity {
+  min-width: 0;
+
+  strong {
+    max-width: 12rem;
+    overflow: hidden;
+    color: var(--text-color);
+    font-size: 0.88rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  span {
+    color: var(--primary-color);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+}
+
+.session-divider {
+  width: 1px;
+  height: 2rem;
+  flex: 0 0 auto;
+  background: var(--surface-border);
+}
+
+.session-expiration {
+  text-align: right;
+
+  span {
+    color: var(--text-color-secondary);
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  strong {
+    color: var(--text-color);
+    font-family: var(--font-family-monospace, monospace);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+  }
+}
+
+.session-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface-card);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--app-transition), color var(--app-transition);
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+
+  .rotating {
+    animation: refresh-clock 900ms linear infinite;
+  }
+}
+
+@keyframes refresh-clock {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 575.98px) {
+  .session-controls {
+    gap: 0.4rem;
+  }
+
+  .session-card {
+    gap: 0.45rem;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .session-avatar {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .session-identity strong {
+    max-width: 5.5rem;
+    font-size: 0.75rem;
+  }
+
+  .session-expiration span {
+    display: none;
+  }
+
+  .session-expiration strong {
+    font-size: 0.72rem;
+  }
+
+  .session-refresh {
+    padding: 0.55rem;
+
+    span {
+      display: none;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

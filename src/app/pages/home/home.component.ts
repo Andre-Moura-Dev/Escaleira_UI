@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { SharedModule } from '../../shared/shared.module';
 import { WHATSAPP_HREF } from '../../components/whats-app-button/WhatsAppLink';
 import { WhatsAppButtonComponent } from '../../components/whats-app-button/whats-app-button.component';
-import { ToggleThemeComponent } from '../../components/toggle-theme/toggle-theme.component';
+import { SessionControlsComponent } from '../../components/session-controls/session-controls.component';
 import { CardComponent } from '../../components/card/card.component';
 
 interface Servico {
@@ -26,12 +26,13 @@ interface Passo {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [SharedModule, WhatsAppButtonComponent, ToggleThemeComponent, CardComponent],
+  imports: [SharedModule, WhatsAppButtonComponent, SessionControlsComponent, CardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
-  whatsappLink = WHATSAPP_HREF;
+  
+  whatsappLink = WHATSAPP_HREF; // Link do WhatsApp
 
   servicos: Servico[] = [
     {

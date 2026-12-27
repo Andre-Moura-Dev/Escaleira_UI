@@ -25,3 +25,6 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+
+terminei a api de conteudos como eu poderia mostrar os dados para o usuário? Seria melhor criar a página de admin agora? E no final terá integração com a api do google forms pra ele receber as respostas nas planilhas do google sheets. Mas ainda tem o security config da minha api que está básico ainda. 

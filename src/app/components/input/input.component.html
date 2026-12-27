@@ -1,1 +1,9 @@
-<p>input works!</p>
+<input
+  [id]="id"
+  [type]="type"
+  [formControl]="control"
+  [attr.autocomplete]="autocomplete || null"
+  [placeholder]="placeholder"
+  [attr.aria-invalid]="invalid ? 'true' : null"
+  [attr.aria-describedby]="describedBy"
+>

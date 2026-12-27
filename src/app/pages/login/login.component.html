@@ -1,1 +1,108 @@
-<p>login works!</p>
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="login-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <i class="pi pi-heart-fill"></i>
+      </span>
+      <span class="brand-copy">
+        <strong>Escaleira Gomes</strong>
+        <small>Nutrição e treino</small>
+      </span>
+    </div>
+
+    <div class="login-heading">
+      <h1 id="login-title">Bem-vindo de volta</h1>
+      <p>Entre com seus dados para continuar.</p>
+    </div>
+
+    <form [formGroup]="formLogin" (ngSubmit)="fazerLogin()" novalidate>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <div class="input-wrap" [class.invalid]="formLogin.controls.email.invalid && formLogin.controls.email.touched">
+          <i class="pi pi-envelope" aria-hidden="true"></i>
+          <app-input
+            id="email"
+            type="email"
+            [control]="formLogin.controls.email"
+            autocomplete="username"
+            placeholder="voce@exemplo.com"
+            [invalid]="formLogin.controls.email.invalid && formLogin.controls.email.touched"
+            [describedBy]="formLogin.controls.email.touched && formLogin.controls.email.invalid ? 'email-error' : null"
+          />
+        </div>
+        @if (formLogin.controls.email.touched && formLogin.controls.email.hasError('required')) {
+          <small class="field-error" id="email-error">Informe seu e-mail.</small>
+        } @else if (formLogin.controls.email.touched && formLogin.controls.email.hasError('email')) {
+          <small class="field-error" id="email-error">Digite um e-mail válido.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="senha">Senha</label>
+        <div class="input-wrap" [class.invalid]="formLogin.controls.senha.invalid && formLogin.controls.senha.touched">
+          <i class="pi pi-lock" aria-hidden="true"></i>
+          <app-input
+            id="senha"
+            [type]="showPassword ? 'text' : 'password'"
+            [control]="formLogin.controls.senha"
+            autocomplete="current-password"
+            placeholder="Digite sua senha"
+            [invalid]="formLogin.controls.senha.invalid && formLogin.controls.senha.touched"
+            [describedBy]="formLogin.controls.senha.touched && formLogin.controls.senha.invalid ? 'senha-error' : null"
+          />
+          <button
+            class="password-toggle"
+            type="button"
+            [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'"
+            [attr.aria-pressed]="showPassword"
+            (click)="showPassword = !showPassword"
+          >
+            <i [class]="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'" aria-hidden="true"></i>
+          </button>
+        </div>
+        @if (formLogin.controls.senha.touched && formLogin.controls.senha.hasError('required')) {
+          <small class="field-error" id="senha-error">Informe sua senha.</small>
+        }
+      </div>
+
+      <label class="remember-user">
+        <input type="checkbox" [formControl]="lembrarUsuario">
+        <span>Lembrar usuário</span>
+      </label>
+
+      <button
+        pButton
+        type="submit"
+        class="btn-accent submit-button"
+        [label]="isSubmitting ? 'Entrando...' : 'Entrar'"
+        icon="pi pi-sign-in"
+        [disabled]="isSubmitting"
+      ></button>
+    </form>
+
+    <div class="divider" aria-hidden="true"><span>ou</span></div>
+
+    <button
+      type="button"
+      class="google-button"
+      [disabled]="!googleLoginDisponivel"
+      [attr.title]="googleLoginDisponivel ? 'Entrar com Google' : 'Login com Google não configurado'"
+      (click)="fazerLoginGoogle()"
+    >
+      <span class="google-mark" aria-hidden="true">G</span>
+      <span>Entrar com Google</span>
+    </button>
+    <!--
+        @if (!googleLoginDisponivel) {
+      <small class="integration-note" id="google-login-unavailable">
+        Login com Google ainda não configurado.
+      </small>
+    }
+    -->
+
+    <p class="create-account">
+      Não tem uma conta?
+      <a routerLink="/cadastro">Crie uma</a>
+    </p>
+  </section>
+</main>

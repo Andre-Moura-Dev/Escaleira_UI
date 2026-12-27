@@ -1,0 +1,33 @@
+<div class="session-controls">
+    <div class="session-card" aria-label="Informações da sessão">
+        <span class="session-avatar" aria-hidden="true">
+            <i class="pi pi-user"></i>
+        </span>
+
+        <div class="session-identity">
+            <strong>{{ nomeUsuario() }}</strong>
+            <span>{{ tipoUsuario() }}</span>
+        </div>
+
+        <span class="session-divider" aria-hidden="true"></span>
+
+        <div class="session-expiration">
+            <span>Sessão expira em</span>
+            <strong>{{ contadorSessao() }}</strong>
+        </div>
+    </div>
+
+    <button
+        type="button"
+        class="session-refresh"
+        aria-label="Atualizar sessão"
+        title="Renovar token da sessão"
+        [disabled]="atualizandoSessao()"
+        (click)="atualizarSessao()"
+    >
+        <i class="pi pi-clock" [class.rotating]="atualizandoSessao()" aria-hidden="true"></i>
+        <span>{{ atualizandoSessao() ? 'Atualizando...' : 'Atualizar sessão' }}</span>
+    </button>
+
+    <app-toggle-theme></app-toggle-theme>
+</div>

@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { CardComponent } from '../../components/card/card.component';
+import { SessionControlsComponent } from '../../components/session-controls/session-controls.component';
 
 @Component({
   selector: 'app-avaliacao-fisica',
   standalone: true,
-  imports: [CardComponent],
+  imports: [CardComponent, SessionControlsComponent],
   templateUrl: './avaliacao-fisica.component.html',
   styleUrl: './avaliacao-fisica.component.scss'
 })

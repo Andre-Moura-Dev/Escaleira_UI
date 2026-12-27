@@ -1,0 +1,117 @@
+<main class="cadastro-page">
+  <section class="cadastro-card" aria-labelledby="cadastro-title">
+    <a class="cadastro-brand" routerLink="/login" aria-label="Voltar ao login">
+      <span class="brand-mark" aria-hidden="true">
+        <i class="pi pi-heart-fill"></i>
+      </span>
+      <span>
+        <strong>Escaleira Gomes</strong>
+        <small>Nutrição e treino</small>
+      </span>
+    </a>
+
+    <header class="cadastro-heading">
+      <h1 id="cadastro-title">Crie sua conta</h1>
+      <p>Preencha seus dados para começar.</p>
+    </header>
+
+    <form [formGroup]="formCadastro" (ngSubmit)="criarConta()" novalidate>
+      <div class="field">
+        <label for="nome">Nome completo</label>
+        <div class="input-wrap" [class.invalid]="formCadastro.controls.nome.invalid && formCadastro.controls.nome.touched">
+          <i class="pi pi-user" aria-hidden="true"></i>
+          <app-input
+            id="nome"
+            type="text"
+            [control]="formCadastro.controls.nome"
+            autocomplete="name"
+            placeholder="Seu nome"
+            [invalid]="formCadastro.controls.nome.invalid && formCadastro.controls.nome.touched"
+          />
+        </div>
+        @if (formCadastro.controls.nome.touched && formCadastro.controls.nome.hasError('required')) {
+          <small class="field-error">Informe seu nome.</small>
+        } @else if (formCadastro.controls.nome.touched && formCadastro.controls.nome.hasError('minlength')) {
+          <small class="field-error">O nome deve ter pelo menos 2 caracteres.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email-cadastro">E-mail</label>
+        <div class="input-wrap" [class.invalid]="formCadastro.controls.email.invalid && formCadastro.controls.email.touched">
+          <i class="pi pi-envelope" aria-hidden="true"></i>
+          <app-input
+            id="email-cadastro"
+            type="email"
+            [control]="formCadastro.controls.email"
+            autocomplete="email"
+            placeholder="voce@exemplo.com"
+            [invalid]="formCadastro.controls.email.invalid && formCadastro.controls.email.touched"
+          />
+        </div>
+        @if (formCadastro.controls.email.touched && formCadastro.controls.email.hasError('required')) {
+          <small class="field-error">Informe seu e-mail.</small>
+        } @else if (formCadastro.controls.email.touched && formCadastro.controls.email.hasError('email')) {
+          <small class="field-error">Digite um e-mail válido.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="senha-cadastro">Senha</label>
+        <div class="input-wrap" [class.invalid]="formCadastro.controls.senha.invalid && formCadastro.controls.senha.touched">
+          <i class="pi pi-lock" aria-hidden="true"></i>
+          <app-input
+            id="senha-cadastro"
+            type="password"
+            [control]="formCadastro.controls.senha"
+            autocomplete="new-password"
+            placeholder="Mínimo de 8 caracteres"
+            [invalid]="formCadastro.controls.senha.invalid && formCadastro.controls.senha.touched"
+          />
+        </div>
+        @if (formCadastro.controls.senha.touched && formCadastro.controls.senha.hasError('required')) {
+          <small class="field-error">Informe uma senha.</small>
+        } @else if (formCadastro.controls.senha.touched && formCadastro.controls.senha.hasError('minlength')) {
+          <small class="field-error">A senha deve ter pelo menos 8 caracteres.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="confirmar-senha">Confirmar senha</label>
+        <div
+          class="input-wrap"
+          [class.invalid]="formCadastro.controls.confirmarSenha.invalid && formCadastro.controls.confirmarSenha.touched || formCadastro.controls.confirmarSenha.touched && formCadastro.hasError('senhasDiferentes')"
+        >
+          <i class="pi pi-lock" aria-hidden="true"></i>
+          <app-input
+            id="confirmar-senha"
+            type="password"
+            [control]="formCadastro.controls.confirmarSenha"
+            autocomplete="new-password"
+            placeholder="Digite a senha novamente"
+            [invalid]="formCadastro.controls.confirmarSenha.invalid && formCadastro.controls.confirmarSenha.touched"
+          />
+        </div>
+        @if (formCadastro.controls.confirmarSenha.touched && formCadastro.controls.confirmarSenha.hasError('required')) {
+          <small class="field-error">Confirme sua senha.</small>
+        } @else if (formCadastro.controls.confirmarSenha.touched && formCadastro.hasError('senhasDiferentes')) {
+          <small class="field-error">As senhas não conferem.</small>
+        }
+      </div>
+
+      <button
+        pButton
+        type="submit"
+        class="btn-accent submit-button"
+        [label]="isSubmitting ? 'Criando conta...' : 'Criar conta'"
+        icon="pi pi-user-plus"
+        [disabled]="isSubmitting"
+      ></button>
+    </form>
+
+    <p class="login-link">
+      Já tem uma conta?
+      <a routerLink="/login">Entrar</a>
+    </p>
+  </section>
+</main>

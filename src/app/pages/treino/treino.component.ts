@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { CardComponent } from '../../components/card/card.component';
+import { SessionControlsComponent } from '../../components/session-controls/session-controls.component';
 
 @Component({
   selector: 'app-treino',
   standalone: true,
-  imports: [CardComponent],
+  imports: [CardComponent, SessionControlsComponent],
   templateUrl: './treino.component.html',
   styleUrl: './treino.component.scss'
 })

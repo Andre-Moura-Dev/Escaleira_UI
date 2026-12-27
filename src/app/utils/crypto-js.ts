@@ -27,7 +27,7 @@ export function getDecryptedItem<T>(key: string): T | null {
         const decryptedValue = bytes.toString(CryptoJS.enc.Utf8);
 
         if (decryptedValue) {
-            return JSON.parse(encryptedValue) as T;
+            return JSON.parse(decryptedValue) as T;
         }
 
         return null;

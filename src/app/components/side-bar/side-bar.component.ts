@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Output, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { SharedModule } from '../../shared/shared.module';
+import { AuthServiceService } from '../../services/auth/auth-service.service';
 
 interface ItemMenu {
   label: string;
@@ -18,6 +19,8 @@ interface ItemMenu {
 export class SideBarComponent {
   aberta = signal(false);
   recolhida = signal(false);
+
+  constructor(private authService: AuthServiceService) {}
 
   @Output() sidebarVisibilityChange = new EventEmitter<boolean>();
 
@@ -41,5 +44,9 @@ export class SideBarComponent {
     this.aberta.set(false);
     this.recolhida.set(true);
     this.sidebarVisibilityChange.emit(false);
+  }
+
+  deslogar(): void {
+    this.authService.logout();
   }
 }

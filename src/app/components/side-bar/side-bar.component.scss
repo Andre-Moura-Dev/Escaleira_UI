@@ -53,6 +53,7 @@
   nav {
     display: flex;
     flex-direction: column;
+    flex: 1;
     gap: 0.25rem;
     overflow: hidden;
 
@@ -79,6 +80,42 @@
         background: var(--primary-color);
         color: var(--primary-color-text);
       }
+    }
+
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--surface-border);
+  }
+
+  .sidebar-logout {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.7rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--red-500, #ef4444) 28%, var(--surface-border));
+    border-radius: calc(var(--app-radius) * 1.15);
+    background: color-mix(in srgb, var(--red-500, #ef4444) 8%, var(--surface-card));
+    color: var(--red-500, #dc2626);
+    font-weight: 650;
+    transition:
+      background-color var(--app-transition),
+      border-color var(--app-transition),
+      color var(--app-transition),
+      transform var(--app-transition);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--red-500, #ef4444) 55%, var(--surface-border));
+      background: color-mix(in srgb, var(--red-500, #ef4444) 15%, var(--surface-card));
+      color: var(--red-500, #dc2626);
+    }
+
+    &:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--red-500, #ef4444) 35%, transparent);
+      outline-offset: 2px;
     }
   }
 }

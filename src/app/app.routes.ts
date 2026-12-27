@@ -8,40 +8,86 @@ import { TreinoComponent } from './pages/treino/treino.component';
 import { EbooksComponent } from './pages/ebooks/ebooks.component';
 import { ConteudosComponent } from './pages/conteudos/conteudos.component';
 import { AcessoNegadoComponent } from './pages/acesso-negado/acesso-negado.component';
+import { CadastroComponent } from './pages/cadastro/cadastro.component';
+import { authGuard } from './guards/auth-guard';
+import { roleGuard } from './guards/role-guard';
 
 export const routes: Routes = [
     {
         path: '',
-        redirectTo: 'home',
+        redirectTo: 'login',
         pathMatch: 'full'
     },
     {
         path: 'home',
+        canActivate: [authGuard],
         component: HomeComponent
     },
     {
         path: 'nutricao',
-        component: NutricaoComponent
+        canActivate: [
+            authGuard,
+            roleGuard
+        ],
+        component: NutricaoComponent,
+        data: {
+            roles: ['ADMINISTRADOR', 'VISITANTE']
+        }
     },
     {
         path: 'avaliacao-fisica',
-        component: AvaliacaoFisicaComponent
+        canActivate: [
+            authGuard,
+            roleGuard
+        ],
+        component: AvaliacaoFisicaComponent,
+        data: {
+            roles: ['ADMINISTRADOR', 'VISITANTE']
+        }
     },
     {
         path: 'personal',
-        component: PersonalComponent
+        canActivate: [
+            authGuard,
+            roleGuard
+        ],
+        component: PersonalComponent,
+        data: {
+            roles: ['ADMINISTRADOR', 'VISITANTE']
+        }
     },
     {
         path: 'treino',
-        component: TreinoComponent
+        canActivate: [
+            authGuard,
+            roleGuard
+        ],
+        component: TreinoComponent,
+        data: {
+            roles: ['ADMINISTRADOR', 'VISITANTE']
+        }
     },
     {
         path: 'ebooks',
-        component: EbooksComponent
+        canActivate: [
+            authGuard,
+            roleGuard
+        ],
+        component: EbooksComponent,
+        data: {
+            roles: ['ADMINISTRADOR', 'VISITANTE']
+        }
     },
     {
         path: 'conteudos',
-        component: ConteudosComponent
+        canActivate: [
+            authGuard,
+            roleGuard
+        ],
+        component: ConteudosComponent,
+        data: {
+            roles: ['ADMINISTRADOR', 'VISITANTE']
+        }
     },
     {
         path: 'login',
@@ -49,12 +95,16 @@ export const routes: Routes = [
         data: { semSidebar: true }
     },
     {
+        path: 'cadastro',
+        component: CadastroComponent,
+    },
+    {
         path: 'acesso-negado',
+        canActivate: [authGuard],
         component: AcessoNegadoComponent,
-        data: { semSidebar: true }
     },
     {
         path: '**',
-        redirectTo: 'home'
+        redirectTo: 'login'
     }
 ];
