@@ -39,6 +39,7 @@ describe('HomeComponent', () => {
       idUsuario: 1,
       nome: 'Ana Silva',
       email: 'ana@example.com',
+      ativo: true,
       tipoUsuario: 'ADMINISTRADOR' as const
     }));
 
@@ -71,6 +72,18 @@ describe('HomeComponent', () => {
 
     expect(contactButton).toBeTruthy();
     expect(contactButton.href).toBe(WHATSAPP_HREF);
+  });
+
+  it('keeps home section anchors on the home route', () => {
+    const homeBrand = fixture.nativeElement.querySelector(
+      '.home-brand'
+    ) as HTMLAnchorElement;
+    const servicesButton = fixture.nativeElement.querySelector(
+      '.btn-servicos'
+    ) as HTMLAnchorElement;
+
+    expect(homeBrand.getAttribute('href')).toBe('/home#inicio');
+    expect(servicesButton.getAttribute('href')).toBe('/home#servicos');
   });
 
   it('shows the authenticated user and their role', () => {
